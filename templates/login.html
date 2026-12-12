@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<div class="formulario">
+
+    <h2>Iniciar sesión</h2>
+
+    {% if exito %}
+
+        <div class="estado verde">
+            Inicio de sesión correcto.
+            Bienvenido, {{ session.usuario }}.
+        </div>
+
+        <a class="boton" href="{{ url_for('index') }}">
+            Volver al catálogo
+        </a>
+
+    {% else %}
+
+        <form method="POST">
+
+            <label>Nombre de usuario</label>
+
+            <input type="text"
+                   name="username"
+                   placeholder="Usuario"
+                   required>
+
+            <label>Contraseña</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Contraseña"
+                   required>
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

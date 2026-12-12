@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>GameStore - SQL Injection Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 GameStore</h1>
+    <p>Laboratorio de SQL Injection</p>
+
+    <nav>
+        <a href="{{ url_for('index') }}">Inicio</a>
+        <a href="{{ url_for('laboratorio') }}">
+    Laboratorio de privilegios
+</a>
+
+        {% if session.get('usuario') %}
+            <span>Hola, {{ session.usuario }}</span>
+            <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Iniciar sesión</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+
+    <div class="modos">
+
+        <a class="boton peligro"
+           href="{{ url_for('cambiar_modo', modo='vulnerable') }}">
+            Modo vulnerable
+        </a>
+
+        <a class="boton seguro"
+           href="{{ url_for('cambiar_modo', modo='seguro') }}">
+            Modo protegido
+        </a>
+
+    </div>
+
+    {% if session.get('modo', 'vulnerable') == 'seguro' %}
+        <div class="estado verde">
+            🔒 Modo protegido: consultas parametrizadas
+        </div>
+    {% else %}
+        <div class="estado rojo">
+            ⚠ Modo vulnerable: concatenación SQL
+        </div>
+    {% endif %}
+
+    {% block contenido %}{% endblock %}
+
+    {% if error %}
+        <div class="estado rojo">{{ error }}</div>
+    {% endif %}
+
+    {% if sql %}
+        <section class="consulta">
+            <h3>Consulta SQL ejecutada o intentada</h3>
+            <pre>{{ sql }}</pre>
+
+            {% if parametros is not none %}
+                <h4>Parámetros independientes:</h4>
+                <pre>{{ parametros }}</pre>
+            {% endif %}
+        </section>
+    {% endif %}
+
+</main>
+
+<footer>
+    Proyecto de seguridad en bases de datos.
+    Uso exclusivamente local.
+</footer>
+
+</body>
+</html>

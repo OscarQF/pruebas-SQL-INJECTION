@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h2>Laboratorio de privilegios</h2>
+
+<p>
+    Comprueba cómo los privilegios de MySQL
+    afectan a las operaciones de escritura.
+</p>
+
+<div class="tarjeta">
+
+    <form method="POST">
+
+        <h3>Usuario de conexión a MySQL</h3>
+
+        <select name="perfil">
+            <option value="lector"
+                {% if perfil == 'lector' %}selected{% endif %}>
+                app_user - Solo lectura
+            </option>
+
+            <option value="editor"
+                {% if perfil == 'editor' %}selected{% endif %}>
+                app_editor - Lectura y escritura
+            </option>
+        </select>
+
+        <h3>Insertar videojuego</h3>
+
+        <input type="text"
+               name="titulo"
+               placeholder="Título del videojuego">
+
+        <button type="submit"
+                name="operacion"
+                value="insertar">
+            Insertar
+        </button>
+
+        <h3>Borrar videojuego</h3>
+
+        <input type="number"
+               name="id"
+               placeholder="ID del videojuego">
+
+        <button type="submit"
+                name="operacion"
+                value="borrar"
+                class="peligro">
+            Borrar
+        </button>
+
+    </form>
+
+</div>
+
+{% if mensaje %}
+    <div class="estado verde">
+        {{ mensaje }}
+    </div>
+{% endif %}
+
+<h2>Tabla Videojuegos_Pruebas</h2>
+
+<table class="tabla-datos">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Plataforma</th>
+            <th>Precio</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for juego in videojuegos %}
+            <tr>
+                <td>{{ juego.VideojuegoID }}</td>
+                <td>{{ juego.Titulo }}</td>
+                <td>{{ juego.Plataforma }}</td>
+                <td>{{ juego.Precio }} €</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">
+                    No hay videojuegos.
+                </td>
+            </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+header {
+    background: #1e293b;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+}
+
+header h1 {
+    margin: 0;
+    color: #38bdf8;
+    font-size: 36px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.modos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.boton, button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton:hover, button:hover {
+    filter: brightness(1.15);
+}
+
+.peligro {
+    background: #b91c1c;
+}
+
+.seguro {
+    background: #15803d;
+}
+
+.estado {
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0 25px;
+}
+
+.rojo {
+    background: #450a0a;
+    color: #fca5a5;
+    border: 1px solid #b91c1c;
+}
+
+.verde {
+    background: #052e16;
+    color: #86efac;
+    border: 1px solid #15803d;
+}
+
+input {
+    background: #1e293b;
+    color: white;
+    padding: 13px;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    font-size: 15px;
+    width: 65%;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    background: #1e293b;
+    padding: 20px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.portada {
+    background: #334155;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    font-size: 55px;
+}
+
+.precio {
+    color: #4ade80;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.formulario {
+    max-width: 450px;
+    margin: 30px auto;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.formulario input {
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.formulario button {
+    width: 100%;
+}
+
+.consulta {
+    margin-top: 30px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.consulta h3 {
+    color: #38bdf8;
+}
+
+pre {
+    color: #86efac;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Laboratorio de privilegios */
+
+select {
+    background: #1e293b;
+    color: white;
+    padding: 13px;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    font-size: 15px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabla-datos th {
+    background: #2563eb;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.tabla-datos td {
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+.tabla-datos tr:hover {
+    background: #334155;
+}
+

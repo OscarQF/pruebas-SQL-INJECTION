@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h2>Catálogo de videojuegos</h2>
+
+<form method="GET" action="{{ url_for('index') }}">
+    <input type="text"
+           name="busqueda"
+           placeholder="Buscar videojuego..."
+           value="{{ busqueda }}">
+
+    <button type="submit">Buscar</button>
+</form>
+
+<p>Resultados encontrados: {{ videojuegos|length }}</p>
+
+<div class="catalogo">
+
+    {% for juego in videojuegos %}
+
+        <article class="tarjeta">
+            <div class="portada">🎮</div>
+
+            <h3>{{ juego.Titulo }}</h3>
+            <p>{{ juego.Plataforma }}</p>
+            <p class="precio">{{ juego.Precio }} €</p>
+
+            <a class="boton"
+               href="{{ url_for('videojuego', id=juego.VideojuegoID) }}">
+                Ver detalles
+            </a>
+        </article>
+
+    {% else %}
+        <p>No se han encontrado videojuegos.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
